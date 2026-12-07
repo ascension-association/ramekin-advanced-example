@@ -1,0 +1,7 @@
+// Update policy: github.com/ascension-association/FLTR (default.json):
+// one grouped pull request each week; security fixes right away. The CVE
+// watch workflow rescans published releases daily.
+{
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: ['github>ascension-association/FLTR'],
+}
