@@ -2,6 +2,6 @@
 // one grouped pull request each week; security fixes right away. The CVE
 // watch workflow rescans published releases daily.
 {
-  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
-  extends: ['github>ascension-association/FLTR'],
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["github>ascension-association/FLTR"],
 }
