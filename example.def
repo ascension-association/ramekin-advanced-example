@@ -16,20 +16,15 @@ Stage: build
     export GOMODCACHE=/cache/go/mod GOCACHE=/cache/go/build
     CGO_ENABLED=0 GOOS={{ TARGETOS }} GOARCH={{ TARGETARCH }} go build -trimpath -ldflags=-s -o /todomvc .
 
-# Final stage: what runs on the device, built for its platform.
+# Final stage: what runs on the device, built for its platform. todomvc is a
+# static binary that runs no other programs, so Chainguard's static image is
+# enough: CA certificates, time zone data, and no shell or libc to patch.
 Bootstrap: docker
-From: cgr.dev/chainguard/wolfi-base:latest
+From: cgr.dev/chainguard/static:latest
 Stage: final
 
 %files from build
     /todomvc /usr/bin/todomvc
-
-%post
-    # Chainguard's base image pins its packages, so unpin them and upgrade:
-    # this installs Wolfi's latest security fixes even before the base image
-    # is rebuilt with them.
-    sed -i 's/[=<>~].*//' /etc/apk/world
-    apk upgrade --no-cache
 
 %runscript
     # The database lives in /data, which persists across updates and rollbacks.

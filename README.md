@@ -4,7 +4,7 @@ Releases of a full-stack [TodoMVC](https://todomvc.com) app (web page, JSON API 
 
 The example shows:
 
-- A two-stage Apptainer definition file. The build stage cross-compiles on the workstation, so nothing runs under emulation, and the final stage is a 10 MiB image on `cgr.dev/chainguard/wolfi-base`.
+- A two-stage Apptainer definition file. The build stage cross-compiles on the workstation, so nothing runs under emulation, and the final stage is a 4 MiB image on `cgr.dev/chainguard/static`, which has no shell or libc.
 - A database in `/data`, which survives updates and rollbacks.
 - A health check that exercises the app (`--health-http http://127.0.0.1/api/todos`), so a release counts as healthy only once the API answers and the database is open.
 
